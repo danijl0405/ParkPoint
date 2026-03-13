@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Aplicacion web para guardar la ubicacion del vehiculo, consultar la distancia en tiempo real y revisar el historial de aparcamientos."
+    />
+    <meta name="theme-color" content="#0f172a" />
+    <title><%= title %></title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">Localiza tu vehiculo con precision</span>
+          <h1><%= appName %></h1>
+          <p class="hero-text">
+            Guarda la posicion de tu coche al aparcar, consulta la distancia en tiempo real y recupera tu historial desde cualquier dispositivo.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="saveParkingButton" type="button">
+              Guardar ubicacion del vehiculo
+            </button>
+            <button class="btn btn-secondary" id="endParkingButton" type="button">
+              Finalizar aparcamiento
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="status-chip" id="sessionBadge">Sin aparcamiento activo</div>
+          <p class="hero-card-label">Estado actual</p>
+          <p class="hero-card-value" id="statusHeadline">Esperando una nueva ubicacion</p>
+          <p class="hero-card-description" id="statusDescription">
+            Activa la geolocalizacion para registrar la posicion del vehiculo y seguir tu distancia hasta el.
+          </p>
+        </div>
+      </header>
+
+      <main class="content-grid">
+        <section class="panel panel-auth">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">Acceso y sincronizacion</p>
+              <h2>Cuenta del usuario</h2>
+            </div>
+            <span class="connection-pill" id="authStatePill">Modo local</span>
+          </div>
+
+          <div class="auth-current">
+            <p class="auth-current-label">Sesion</p>
+            <p class="auth-current-user" id="currentUser">Sin iniciar sesion</p>
+            <p class="muted" id="syncHint">
+              Tus datos se guardan en este dispositivo. Si accedes con tu cuenta tambien se sincronizaran con el servidor.
+            </p>
+          </div>
+
+          <form class="auth-form" id="authForm">
+            <label>
+              <span>Nombre de usuario</span>
+              <input id="usernameInput" name="username" type="text" autocomplete="username" placeholder="Tu usuario" required />
+            </label>
+            <label>
+              <span>Contrasena</span>
+              <input id="passwordInput" name="password" type="password" autocomplete="current-password" placeholder="Tu contrasena" required />
+            </label>
+            <div class="auth-actions">
+              <button class="btn btn-primary" type="submit" data-mode="login">Entrar</button>
+              <button class="btn btn-ghost" type="button" id="registerButton">Crear cuenta</button>
+              <button class="btn btn-secondary hidden" type="button" id="logoutButton">Cerrar sesion</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel panel-metrics">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">Seguimiento en tiempo real</p>
+              <h2>Resumen del aparcamiento</h2>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <article class="metric-card">
+              <p>Distancia al vehiculo</p>
+              <strong id="distanceValue">-</strong>
+              <span id="distanceHint">Activa un aparcamiento para calcular la distancia.</span>
+            </article>
+
+            <article class="metric-card">
+              <p>Tiempo transcurrido</p>
+              <strong id="elapsedValue">-</strong>
+              <span id="elapsedHint">Se mostrara desde el momento en el que aparques.</span>
+            </article>
+
+            <article class="metric-card">
+              <p>Ubicacion actual</p>
+              <strong id="userLocationValue">No disponible</strong>
+              <span id="gpsStatus">Esperando permiso de geolocalizacion.</span>
+            </article>
+
+            <article class="metric-card">
+              <p>Vehiculo aparcado</p>
+              <strong id="parkingLocationValue">No guardado</strong>
+              <span id="parkingTimestampValue">Sin registro actual.</span>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel panel-map">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">Orientacion visual</p>
+              <h2>Mapa en directo</h2>
+            </div>
+          </div>
+
+          <div id="map" aria-label="Mapa con la posicion del usuario y del vehiculo"></div>
+
+          <div class="map-legend">
+            <span><i class="legend-dot legend-dot-user"></i> Tu posicion</span>
+            <span><i class="legend-dot legend-dot-car"></i> Vehiculo</span>
+          </div>
+        </section>
+
+        <section class="panel panel-history">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">Registro de actividad</p>
+              <h2>Historial de aparcamientos</h2>
+            </div>
+            <button class="btn btn-ghost" id="reloadHistoryButton" type="button">Actualizar</button>
+          </div>
+
+          <div class="history-summary">
+            <p id="historySummary">Todavia no hay aparcamientos registrados.</p>
+          </div>
+
+          <ul class="history-list" id="historyList"></ul>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast hidden" id="toast"></div>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="/javascripts/app.js"></script>
+  </body>
+</html>

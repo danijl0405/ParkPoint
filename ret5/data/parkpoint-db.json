@@ -1,0 +1,93 @@
+{
+  "users": [
+    {
+      "id": "usr_656d9797e548cd32",
+      "username": "daniel",
+      "passwordHash": "f3e925dcd35582c209129c66d040f662:73063a81c025eeeab0812d543db5bde787697e326de9b6b007d76e5d6a050393bcb4cb63ba9b546e160f9907ed5505e598bb6090b1593535239599819ae7e444",
+      "createdAt": "2026-03-13T11:10:03.023Z"
+    }
+  ],
+  "sessions": [
+    {
+      "token": "sess_16e3fc9d4cfcfd7f",
+      "userId": "usr_656d9797e548cd32",
+      "createdAt": "2026-03-13T11:10:03.102Z"
+    }
+  ],
+  "parkingByUser": {
+    "usr_656d9797e548cd32": {
+      "currentParking": {
+        "id": "pk_1773400583710",
+        "latitude": 36.7141,
+        "longitude": -4.2514,
+        "timestamp": "2026-03-13T11:16:23.710Z",
+        "label": "Vehiculo aparcado"
+      },
+      "history": [
+        {
+          "id": "pk_1773400583710",
+          "latitude": 36.7141,
+          "longitude": -4.2514,
+          "timestamp": "2026-03-13T11:16:23.710Z",
+          "label": "Vehiculo aparcado"
+        },
+        {
+          "id": "pk_1773400491431",
+          "latitude": 36.7141,
+          "longitude": -4.2514,
+          "timestamp": "2026-03-13T11:14:51.431Z",
+          "label": "Vehiculo aparcado"
+        },
+        {
+          "id": "pk_1773400490954",
+          "latitude": 36.7141,
+          "longitude": -4.2514,
+          "timestamp": "2026-03-13T11:14:50.954Z",
+          "label": "Vehiculo aparcado"
+        },
+        {
+          "id": "pk_1773400490408",
+          "latitude": 36.7141,
+          "longitude": -4.2514,
+          "timestamp": "2026-03-13T11:14:50.408Z",
+          "label": "Vehiculo aparcado"
+        },
+        {
+          "id": "pk_1773400489431",
+          "latitude": 36.7141,
+          "longitude": -4.2514,
+          "timestamp": "2026-03-13T11:14:49.431Z",
+          "label": "Vehiculo aparcado"
+        },
+        {
+          "id": "pk_1773400477219",
+          "latitude": 36.7141,
+          "longitude": -4.2514,
+          "timestamp": "2026-03-13T11:14:37.219Z",
+          "label": "Vehiculo aparcado"
+        },
+        {
+          "id": "pk_1773400474784",
+          "latitude": 36.7141,
+          "longitude": -4.2514,
+          "timestamp": "2026-03-13T11:14:34.784Z",
+          "label": "Vehiculo aparcado"
+        },
+        {
+          "id": "pk_1773400180962",
+          "latitude": 36.7141,
+          "longitude": -4.2514,
+          "timestamp": "2026-03-13T11:09:40.962Z",
+          "label": "Vehiculo aparcado"
+        },
+        {
+          "id": "pk_1773400173826",
+          "latitude": 36.7141,
+          "longitude": -4.2514,
+          "timestamp": "2026-03-13T11:09:33.826Z",
+          "label": "Vehiculo aparcado"
+        }
+      ]
+    }
+  }
+}
